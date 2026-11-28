@@ -7,10 +7,10 @@ COPY src ./src
 RUN --mount=type=cache,target=/root/.m2 mvn -T 2C clean package --errors
 RUN java -Djarmode=tools -jar target/*.jar extract --layers --destination extracted
 
-FROM eclipse-temurin:25.0.4.1_1-jre-noble
+FROM eclipse-temurin:25-jre-alpine
 
-RUN addgroup --system app \
-    && adduser --system --ingroup app --home /home/app app \
+RUN addgroup -S app \
+    && adduser -S -G app -h /home/app app \
     && mkdir -p /application/aot-cache \
     && chown -R app:app /application
 

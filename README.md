@@ -30,8 +30,7 @@ See [awesome-pizza-swagger.yaml](src/main/resources/swagger/awesome-pizza.yaml)o
 
 ### Docker:
 
-Docker Compose bind-mount volumes will be written under `VOLUME_PATH`; see [docker/.env](docker/.env).
-You can change the value according to your needs.
+Docker Compose configuration is read from [docker/.env](docker/.env). You can change the database and RabbitMQ credentials, connection settings, logging path, AOT mode, and bind-mount location there.
 
 ### Java AOT cache:
 

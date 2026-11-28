@@ -7,16 +7,16 @@ services:
       - "5672:5672"
       - "15672:15672"
     environment:
-      RABBITMQ_DEFAULT_USER: guest
-      RABBITMQ_DEFAULT_PASS: guest
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS}
     volumes:
       - "./rabbitmq-enabled-plugins:/etc/rabbitmq/enabled_plugins:ro"
       - "${VOLUME_PATH}/rabbitmq-data:/var/lib/rabbitmq"
       - "${VOLUME_PATH}/rabbitmq-log:/var/log/rabbitmq"
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "ping"]
-      interval: 10s
-      timeout: 5s
+      interval: 8s
+      timeout: 4s
       retries: 5
   postgres:
     image: postgres:18-alpine
@@ -26,13 +26,13 @@ services:
     volumes:
       - "${VOLUME_PATH}/postgres-18-data:/var/lib/postgresql/18/docker"
     environment:
-      - POSTGRES_PASSWORD=s8
-      - POSTGRES_USER=s8
-      - POSTGRES_DB=awesome_pizza
+      POSTGRES_PASSWORD: ${POSTGRES_PASS}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
-      interval: 10s
-      timeout: 5s
+      interval: 8s
+      timeout: 4s
       retries: 5
 
   awesome-pizza:
@@ -50,17 +50,17 @@ services:
         condition: service_healthy
 
     environment:
-      - POSTGRES_HOST=postgres
-      - POSTGRES_PORT=5432
-      - POSTGRES_DB=awesome_pizza
-      - POSTGRES_USER=s8
-      - POSTGRES_PASS=s8
-      - RABBITMQ_HOST=rabbitmq
-      - RABBITMQ_PORT=5672
-      - RABBITMQ_USER=guest
-      - RABBITMQ_PASS=guest
-      - LOGGING_FILE_NAME=/app/logs/spring.log
-      - AOT_MODE=use
+      POSTGRES_HOST: ${POSTGRES_HOST}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASS: ${POSTGRES_PASS}
+      RABBITMQ_HOST: ${RABBITMQ_HOST}
+      RABBITMQ_PORT: ${RABBITMQ_PORT}
+      RABBITMQ_USER: ${RABBITMQ_USER}
+      RABBITMQ_PASS: ${RABBITMQ_PASS}
+      LOGGING_FILE_NAME: ${LOGGING_FILE_NAME}
+      AOT_MODE: ${AOT_MODE}
     volumes:
       - "${VOLUME_PATH}/spring-logs:/app/logs"
       - aot-cache:/application/aot-cache
