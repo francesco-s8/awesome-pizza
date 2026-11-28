@@ -1,6 +1,7 @@
 package it.s8.awesomepizza.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.*;
@@ -9,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import it.s8.awesomepizza.entity.Ingredient;
 import it.s8.awesomepizza.entity.Pizza;
 import it.s8.awesomepizza.exception.AwesomePizzaException;
+import it.s8.awesomepizza.exception.InvalidInputException;
 import it.s8.awesomepizza.helper.TestHelper;
 import it.s8.awesomepizza.mapper.PizzaListToPizzaDtoListMapper;
 import it.s8.awesomepizza.mapper.PizzaToPizzaDtoMapper;
@@ -277,5 +279,19 @@ class PizzaMenuControllerTest {
             .andExpect(status().isBadRequest())
             .andReturn();
     assertThat(actual.getResponse().getContentAsString()).isNotEmpty().isEqualTo(responseObject);
+  }
+
+  @Test
+  void givenAnInvalidPizzaBasePriceShouldThrowInvalidInputException() {
+    var input = PizzaBaseDto.builder().price(BigDecimal.ZERO).build();
+    var controller =
+        new PizzaMenuController(
+            pizzaServiceFacade, pizzaListToPizzaDtoListMapper, pizzaToPizzaDtoMapper);
+
+    assertThatThrownBy(() -> controller._updatePizzaInMenu(1L, input))
+        .isInstanceOf(InvalidInputException.class)
+        .hasMessage("Pizza info are invalid " + input);
+
+    verify(pizzaServiceFacade, never()).updatePizza(anyLong(), any(PizzaBaseDto.class));
   }
 }
