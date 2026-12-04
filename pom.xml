@@ -13,13 +13,12 @@
     <version>1.0.0</version>
     <properties>
         <java.version>25</java.version>
-        <openapi-generator-maven-plugin.version>7.27.0</openapi-generator-maven-plugin.version>
+        <openapi-generator-maven-plugin.version>7.28.0</openapi-generator-maven-plugin.version>
         <swagger-openapiv3.version>3.0.0</swagger-openapiv3.version>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <instancio-junit.version>6.2.1</instancio-junit.version>
         <pitest.version>1.30.2</pitest.version>
-        <commons-lang3.version>3.22.0</commons-lang3.version>
     </properties>
     <dependencyManagement>
         <dependencies>
