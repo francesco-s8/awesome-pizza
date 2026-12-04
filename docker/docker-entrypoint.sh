@@ -10,8 +10,10 @@ set -- \
   -XX:+UseZGC \
   -XX:+UseCompactObjectHeaders \
   -XX:+UseStringDeduplication \
-  -XX:+UseCompressedOops \
-  -XX:+UseCompressedClassPointers
+  -XX:+ExitOnOutOfMemoryError \
+  -XX:+HeapDumpOnOutOfMemoryError \
+  -XX:HeapDumpPath=/tmp \
+  -Xlog:gc=info,gc+init=info,safepoint=info:stdout:time,uptime,level,tags
 
 case "${AOT_MODE:-use}" in
   record)
