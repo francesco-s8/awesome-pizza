@@ -21,6 +21,8 @@ Or use the RESTFul endpoints.
 
 Run `docker compose -f docker/docker-compose.yml up` from the repository root, or use your IDE's Docker Compose integration, to start all containers.
 
+The application uses Jetty as its embedded servlet server.
+
 Order creation publishes the order ID to the `orders-exchange` direct exchanges. Each exchange routes the order to its dedicated `orders` quorum queue (for preparation). 
 The RabbitMQ Stream plugin is enabled by the Compose service.
 
