@@ -17,7 +17,7 @@
         <swagger-openapiv3.version>3.0.0</swagger-openapiv3.version>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <instancio-junit.version>6.2.1</instancio-junit.version>
+        <instancio-junit.version>6.2.2</instancio-junit.version>
         <pitest.version>1.31.0</pitest.version>
         <pitest-junit5-plugin.version>1.2.3</pitest-junit5-plugin.version>
     </properties>
